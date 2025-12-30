@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CTFL v4.0 — White-Box Testing | chapt4whitebox</title>
+
+    <!-- AOS (animations au scroll) -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <!-- Font Awesome (icônes) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+    <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body>
+<!-- Background décoratif -->
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">WB</div>
+        <div>
+            <div class="brand-title">White-Box Lab</div>
+            <div class="brand-sub">ISTQB CTFL v4.0 — Chapitre 4.3</div>
+        </div>
+    </div>
+
+    <nav class="nav">
+        <a class="nav-link active" href="../chapt4whitebox/index.html">Home</a>
+        <a class="nav-link" href="statement/index.html">Instructions</a>
+        <a class="nav-link" href="branch/index.html">Branches</a>
+        <a class="nav-link" href="compare/index.html">Comparaison</a>
+        <a class="nav-link" href="recap/index.html">Résumé</a>
+    </nav>
+</header>
+
+<main class="container">
+    <section class="hero" data-aos="fade-up">
+        <div class="badge">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Progressif • Débutants • Conforme CTFL v4.0</span>
+        </div>
+
+        <h1>
+            Techniques de test <span class="gradient-text">boîte blanche</span>
+            <br/>
+            (Instructions & Branches)
+        </h1>
+
+        <p class="lead">
+            Ici, on apprend pas à pas à comprendre <b>le test des instructions</b> et <b>le test des branches</b>,
+            et à calculer leurs <b>couvertures</b>. Objectif : savoir expliquer + appliquer comme à l’examen.
+        </p>
+
+        <div class="hero-actions">
+            <a class="btn primary" href="statement/index.html">
+                <i class="fa-solid fa-play"></i> Commencer par les Instructions
+            </a>
+            <a class="btn ghost" href="branch/index.html">
+                <i class="fa-solid fa-code-branch"></i> Aller aux Branches
+            </a>
+        </div>
+
+        <div class="hero-cards">
+            <article class="card" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-icon"><i class="fa-solid fa-list-check"></i></div>
+                <h3>Test des instructions</h3>
+                <p>On couvre les <b>instructions exécutables</b> et on calcule la <b>couverture des instructions</b>.</p>
+                <a class="card-link" href="statement/index.html">Ouvrir →</a>
+            </article>
+
+            <article class="card" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-icon"><i class="fa-solid fa-code-branch"></i></div>
+                <h3>Test des branches</h3>
+                <p>On couvre les <b>branches</b> (vrai/faux) et on calcule la <b>couverture des branches</b>.</p>
+                <a class="card-link" href="branch/index.html">Ouvrir →</a>
+            </article>
+
+            <article class="card" data-aos="fade-up" data-aos-delay="300">
+                <div class="card-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                <h3>Comparaison</h3>
+                <p><b>Branches ⇒ Instructions</b> (mais pas l’inverse). On l’explique clairement avec un schéma.</p>
+                <a class="card-link" href="compare/index.html">Ouvrir →</a>
+            </article>
+        </div>
+    </section>
+
+    <section class="grid" data-aos="fade-up">
+        <article class="panel">
+            <h2><i class="fa-solid fa-triangle-exclamation"></i> Point clé ISTQB</h2>
+            <p>
+                La <b>couverture</b> mesure <b>ce qui a été exécuté</b>, pas si le logiciel est sans défaut.
+                <br/>Même <b>100%</b> de couverture <b>≠</b> absence de défaut.
+            </p>
+        </article>
+
+        <article class="panel">
+            <h2><i class="fa-solid fa-lightbulb"></i> À retenir pour l’examen</h2>
+            <ul>
+                <li>Instructions : élément de couverture = <b>instruction exécutable</b></li>
+                <li>Branches : élément de couverture = <b>branche</b> (True / False)</li>
+                <li><b>100% branches ⇒ 100% instructions</b></li>
+            </ul>
+        </article>
+
+        <article class="panel">
+            <h2><i class="fa-solid fa-circle-xmark"></i> Erreur fréquente</h2>
+            <p>
+                “J’ai 100% donc c’est parfait.” → Faux.
+                La couverture est un <b>indicateur</b>, pas une preuve.
+            </p>
+        </article>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>© Belhaj Ouajdi, 2025 — White-Box Lab (CTFL v4.0)</p>
+</footer>
+
+<!-- JS -->
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

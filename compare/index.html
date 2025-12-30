@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Comparaison — Instructions vs Branches | chapt4whitebox</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+
+<body>
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">WB</div>
+        <div>
+            <div class="brand-title">White-Box Lab</div>
+            <div class="brand-sub">CTFL v4.0 — Comparaison</div>
+        </div>
+    </div>
+
+    <nav class="nav">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../statement/index.html">Instructions</a>
+        <a class="nav-link" href="../branch/index.html">Branches</a>
+        <a class="nav-link active" href="index.html">Comparaison</a>
+        <a class="nav-link" href="../recap/index.html">Résumé</a>
+    </nav>
+</header>
+
+<main class="container">
+    <!-- HERO -->
+    <section class="hero" data-aos="fade-up">
+        <div class="badge">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <span>Comprendre la relation entre les couvertures</span>
+        </div>
+
+        <h1><span class="gradient-text">Instructions</span> vs <span class="gradient-text">Branches</span></h1>
+
+        <p class="lead">
+            Ici on clarifie la relation entre <b>couverture des instructions</b> et <b>couverture des branches</b>
+            (strictement CTFL v4.0). Objectif : ne plus jamais confondre les deux à l’examen.
+        </p>
+
+        <div class="hero-actions">
+            <a class="btn ghost" href="../branch/index.html"><i class="fa-solid fa-arrow-left"></i> Retour Branches</a>
+            <a class="btn primary" href="#rule"><i class="fa-solid fa-bolt"></i> Voir la règle ISTQB</a>
+        </div>
+    </section>
+
+    <!-- RULE -->
+    <section id="rule" class="panel big" data-aos="fade-up">
+        <h2><i class="fa-solid fa-bolt"></i> Règle essentielle (ISTQB)</h2>
+        <div class="rule-grid">
+            <div class="rule-card good">
+                <div class="rule-title">✅ 100% branches ⇒ 100% instructions</div>
+                <p class="muted-note">
+                    Si toutes les branches d’une décision sont exécutées (True et False), alors les instructions
+                    contenues dans ces branches sont aussi exécutées.
+                </p>
+            </div>
+
+            <div class="rule-card bad">
+                <div class="rule-title">❌ 100% instructions ⇏ 100% branches</div>
+                <p class="muted-note">
+                    Exécuter toutes les instructions (au moins une fois) ne garantit pas que toutes les branches
+                    (True/False) ont été prises.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUICK COMPARE -->
+    <section class="grid" data-aos="fade-up">
+        <article class="panel">
+            <h2><i class="fa-solid fa-list-check"></i> Instructions</h2>
+            <ul class="nice-list">
+                <li>Élément de couverture : <b>instruction exécutable</b></li>
+                <li>Objectif : exécuter les instructions au moins une fois</li>
+                <li>Mesure : <b>couverture des instructions</b></li>
+            </ul>
+        </article>
+
+        <article class="panel">
+            <h2><i class="fa-solid fa-code-branch"></i> Branches</h2>
+            <ul class="nice-list">
+                <li>Élément de couverture : <b>branche</b> (True / False)</li>
+                <li>Objectif : exécuter chaque branche au moins une fois</li>
+                <li>Mesure : <b>couverture des branches</b></li>
+            </ul>
+        </article>
+
+        <article class="panel">
+            <h2><i class="fa-solid fa-triangle-exclamation"></i> À ne pas oublier</h2>
+            <p class="muted-note">
+                La couverture est un <b>indicateur</b>. Même avec 100% (instructions ou branches),
+                on ne prouve pas l’absence de défaut.
+            </p>
+        </article>
+    </section>
+
+    <!-- MINI DEMO -->
+    <section class="lab" data-aos="fade-up">
+        <div class="lab-header">
+            <div>
+                <h2 class="lab-title"><i class="fa-solid fa-flask"></i> Mini démonstration visuelle</h2>
+                <p class="lab-sub">
+                    Même code, deux objectifs : couvrir les <b>instructions</b> ou couvrir les <b>branches</b>.
+                    Clique et observe la différence.
+                </p>
+            </div>
+
+            <div class="lab-controls">
+                <button class="btn2" id="demoStatements"><i class="fa-solid fa-list-check"></i> Viser 100% instructions</button>
+                <button class="btn2" id="demoBranches"><i class="fa-solid fa-code-branch"></i> Viser 100% branches</button>
+                <button class="btn2 ghost" id="reset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            </div>
+        </div>
+
+        <div class="lab-grid compare-grid">
+            <!-- LEFT: CODE -->
+            <article class="codecard">
+                <div class="codecard-top">
+                    <div class="codecard-title"><i class="fa-solid fa-code"></i> Exemple (if/else)</div>
+                    <div class="pill">Branches : <b>2</b> • Instructions clés : <b>2</b></div>
+                </div>
+
+                <pre class="code">
+<code>
+<span class="line" data-line="D1"><span class="tag">[D1]</span> if (amount &gt;= 50) {</span>
+
+<span class="branch" data-branch="B1">
+  <span class="branch-badge">B1 (True)</span>
+  <span class="line" data-line="S2"><span class="tag">[S2]</span> fee = 0;</span>
+</span>
+
+<span class="line" data-line="ELSE"><span class="tag">     </span> } else {</span>
+
+<span class="branch" data-branch="B2">
+  <span class="branch-badge">B2 (False)</span>
+  <span class="line" data-line="S3"><span class="tag">[S3]</span> fee = 7;</span>
+</span>
+
+<span class="line" data-line="END"><span class="tag">     </span> }</span>
+</code>
+          </pre>
+
+                <div class="hint">
+                    Dans ce mini exemple, “viser 100% branches” signifie : exécuter <b>B1</b> et <b>B2</b>.
+                    “viser 100% instructions” signifie : exécuter les instructions <b>S2</b> et <b>S3</b> au moins une fois.
+                </div>
+            </article>
+
+            <!-- RIGHT: METRICS -->
+            <article class="resultcard">
+                <div class="result-top">
+                    <div class="result-title"><i class="fa-solid fa-gauge-high"></i> Indicateurs</div>
+                    <div class="pill">Dernier scénario : <b id="scenario">—</b></div>
+                </div>
+
+                <div class="metrics">
+                    <div class="metric">
+                        <div class="metric-label">Couverture des instructions</div>
+                        <div class="metric-value"><span id="stmtPct">0%</span></div>
+                        <div class="meter"><div class="meter-bar" id="stmtBar" style="width:0%"></div></div>
+                        <div class="metric-sub"><span id="stmtCount">0</span> / 2 instructions couvertes</div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-label">Couverture des branches</div>
+                        <div class="metric-value"><span id="brPct">0%</span></div>
+                        <div class="meter"><div class="meter-bar" id="brBar" style="width:0%"></div></div>
+                        <div class="metric-sub"><span id="brCount">0</span> / 2 branches couvertes</div>
+                    </div>
+                </div>
+
+                <div class="testbox">
+                    <div class="testbox-title"><i class="fa-solid fa-clipboard-list"></i> Lecture rapide</div>
+                    <div class="testrows" id="explainRows">
+                        <div class="row muted">
+                            Clique sur un bouton pour lancer un scénario (et voir ce qui est couvert).
+                        </div>
+                    </div>
+                </div>
+
+                <div class="callouts">
+                    <div class="callout ok" data-aos="fade-up" data-aos-delay="100">
+                        <div class="callout-title">💡 À retenir pour l’examen</div>
+                        <div class="callout-text">
+                            Branches est généralement <b>plus strict</b> que Instructions.
+                        </div>
+                    </div>
+                    <div class="callout warn" data-aos="fade-up" data-aos-delay="200">
+                        <div class="callout-title">⚠️ Point clé ISTQB</div>
+                        <div class="callout-text">
+                            <b>100% branches ⇒ 100% instructions</b> (mais pas l’inverse).
+                        </div>
+                    </div>
+                    <div class="callout bad" data-aos="fade-up" data-aos-delay="300">
+                        <div class="callout-title">❌ Erreur fréquente</div>
+                        <div class="callout-text">
+                            Confondre “couverture élevée” avec “zéro défaut”.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-actions" style="margin-top: 10px;">
+                    <a class="btn primary" href="../limits/index.html">
+                        <i class="fa-solid fa-forward"></i> Continuer : Valeur & limites
+                    </a>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>© Belhaj Ouajdi, 2025 — chapt4whitebox</p>
+</footer>
+
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script src="../assets/js/compare.js"></script>
+</body>
+</html>

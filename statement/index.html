@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test des instructions — CTFL v4.0 | chapt4whitebox</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+
+<body>
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">WB</div>
+        <div>
+            <div class="brand-title">White-Box Lab</div>
+            <div class="brand-sub">CTFL v4.0 — Test des instructions</div>
+        </div>
+    </div>
+
+    <nav class="nav">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link active" href="index.html">Instructions</a>
+        <a class="nav-link" href="../branch/index.html">Branches</a>
+        <a class="nav-link" href="../compare/index.html">Comparaison</a>
+        <a class="nav-link" href="../recap/index.html">Résumé</a>
+    </nav>
+</header>
+
+<main class="container">
+    <!-- HERO -->
+    <section class="hero" data-aos="fade-up">
+        <div class="badge">
+            <i class="fa-solid fa-list-check"></i>
+            <span>Technique boîte blanche — CTFL v4.0</span>
+        </div>
+
+        <h1>Test des <span class="gradient-text">instructions</span></h1>
+        <p class="lead">
+            Dans le <b>test des instructions</b>, les éléments de couverture sont les <b>instructions exécutables</b>.
+            On conçoit des tests pour exécuter ces instructions et on calcule la <b>couverture des instructions</b>.
+        </p>
+
+        <div class="hero-actions">
+            <a class="btn ghost" href="../index.html"><i class="fa-solid fa-arrow-left"></i> Retour</a>
+            <a class="btn primary" href="#lab"><i class="fa-solid fa-flask"></i> Aller au Lab</a>
+        </div>
+    </section>
+
+    <!-- THEORY -->
+    <section class="grid" data-aos="fade-up">
+        <article class="panel">
+            <h2><i class="fa-solid fa-book"></i> Définition</h2>
+            <p>
+                <b>Test des instructions</b> : on cherche à exécuter les <b>instructions exécutables</b> du code
+                au moins une fois.
+            </p>
+        </article>
+
+        <article class="panel">
+            <h2><i class="fa-solid fa-chart-column"></i> Couverture des instructions</h2>
+            <p>
+                <b>Couverture (%)</b> = (instructions exécutées / instructions exécutables) × 100
+            </p>
+            <p class="muted-note">
+                Une instruction est “couverte” si elle est <b>exécutée au moins une fois</b>.
+            </p>
+        </article>
+
+        <article class="panel">
+            <h2><i class="fa-solid fa-triangle-exclamation"></i> Point clé ISTQB</h2>
+            <p>
+                <b>100% de couverture</b> signifie “tout a été exécuté”, mais <b>ne prouve pas</b> l’absence de défaut.
+            </p>
+        </article>
+    </section>
+
+    <!-- LAB -->
+    <section id="lab" class="lab" data-aos="fade-up">
+        <div class="lab-header">
+            <div>
+                <h2 class="lab-title"><i class="fa-solid fa-flask"></i> Lab — Calculer la couverture des instructions</h2>
+                <p class="lab-sub">
+                    Clique sur <b>T1</b> puis <b>T2</b> pour voir quelles instructions sont exécutées et comment la couverture évolue.
+                </p>
+            </div>
+
+            <div class="lab-controls">
+                <button class="btn2" id="runT1"><i class="fa-solid fa-play"></i> Exécuter T1</button>
+                <button class="btn2" id="runT2"><i class="fa-solid fa-play"></i> Exécuter T2</button>
+                <button class="btn2 ghost" id="reset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            </div>
+        </div>
+
+        <div class="lab-grid">
+            <!-- CODE -->
+            <article class="codecard">
+                <div class="codecard-top">
+                    <div class="codecard-title">
+                        <i class="fa-solid fa-code"></i> Code (instructions numérotées)
+                    </div>
+                    <div class="pill">
+                        Total instructions exécutables : <b id="totalStmts">5</b>
+                    </div>
+                </div>
+
+                <pre class="code">
+<code>
+<span class="line" data-id="S1"><span class="tag">[S1]</span> let discount = 0;</span>
+<span class="line" data-id="S2"><span class="tag">[S2]</span> if (isVip) {</span>
+<span class="line" data-id="S3"><span class="tag">[S3]</span>   discount = 10;</span>
+<span class="line" data-id="S2b"><span class="tag">     </span> }</span>
+<span class="line" data-id="S4"><span class="tag">[S4]</span> const finalPrice = price - discount;</span>
+<span class="line" data-id="S5"><span class="tag">[S5]</span> return finalPrice;</span>
+</code>
+          </pre>
+
+                <div class="hint">
+                    <b>Note :</b> ici, on compte 5 instructions exécutables (S1,S2,S3,S4,S5).
+                    La ligne “}” n’est pas une instruction exécutable.
+                </div>
+            </article>
+
+            <!-- RESULTS -->
+            <article class="resultcard">
+                <div class="result-top">
+                    <div class="result-title"><i class="fa-solid fa-gauge-high"></i> Résultat & couverture</div>
+                    <div class="pill">
+                        Couverture : <b id="coverage">0%</b>
+                    </div>
+                </div>
+
+                <div class="meter">
+                    <div class="meter-bar" id="meterBar" style="width:0%"></div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-label">Instructions exécutées</div>
+                        <div class="stat-value"><span id="executedCount">0</span> / <span id="totalCount">5</span></div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Dernier test exécuté</div>
+                        <div class="stat-value" id="lastTest">—</div>
+                    </div>
+                </div>
+
+                <div class="testbox" id="testDetails">
+                    <div class="testbox-title"><i class="fa-solid fa-vial"></i> Détails des tests</div>
+                    <div class="testrows" id="testRows">
+                        <div class="row muted">Clique sur T1 ou T2 pour voir l’exécution.</div>
+                    </div>
+                </div>
+
+                <div class="callouts">
+                    <div class="callout ok" data-aos="fade-up" data-aos-delay="100">
+                        <div class="callout-title">💡 À retenir pour l’examen</div>
+                        <div class="callout-text">
+                            Une instruction est couverte si elle est exécutée <b>au moins une fois</b>.
+                        </div>
+                    </div>
+                    <div class="callout warn" data-aos="fade-up" data-aos-delay="200">
+                        <div class="callout-title">⚠️ Point clé ISTQB</div>
+                        <div class="callout-text">
+                            <b>100% de couverture</b> ≠ <b>absence de défaut</b>.
+                        </div>
+                    </div>
+                    <div class="callout bad" data-aos="fade-up" data-aos-delay="300">
+                        <div class="callout-title">❌ Erreur fréquente</div>
+                        <div class="callout-text">
+                            “J’ai 100% donc c’est parfait.” → Faux : la couverture est un <b>indicateur</b>, pas une preuve.
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- WHY 100% != NO DEFECT -->
+    <section class="panel big" data-aos="fade-up">
+        <h2><i class="fa-solid fa-shield-halved"></i> Pourquoi 100% instructions ≠ zéro défaut ?</h2>
+        <p class="muted-note">
+            Même si toutes les instructions ont été exécutées :
+        </p>
+        <ul class="nice-list">
+            <li>On peut ne pas avoir testé toutes les <b>valeurs</b> possibles des données.</li>
+            <li>Un défaut peut dépendre d’un cas précis (ex : valeur extrême), même si l’instruction est exécutée.</li>
+            <li>Le code peut être exécuté, mais produire un <b>résultat incorrect</b>.</li>
+        </ul>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>© Belhaj Ouajdi, 2025 — chapt4whitebox</p>
+</footer>
+
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script src="../assets/js/statement.js"></script>
+</body>
+</html>

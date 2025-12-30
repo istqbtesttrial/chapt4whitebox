@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Résumé examen — White-Box CTFL v4.0 | chapt4whitebox</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+
+<body>
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">WB</div>
+        <div>
+            <div class="brand-title">White-Box Lab</div>
+            <div class="brand-sub">CTFL v4.0 — Résumé examen</div>
+        </div>
+    </div>
+
+    <nav class="nav">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../statement/index.html">Instructions</a>
+        <a class="nav-link" href="../branch/index.html">Branches</a>
+        <a class="nav-link" href="../compare/index.html">Comparaison</a>
+        <a class="nav-link" href="../limits/index.html">Valeur & limites</a>
+        <a class="nav-link active" href="index.html">Résumé</a>
+    </nav>
+</header>
+
+<main class="container">
+    <!-- HERO -->
+    <section class="hero" data-aos="fade-up">
+        <div class="badge">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>CTFL v4.0 — Fiche “prête examen”</span>
+        </div>
+
+        <h1>Résumé <span class="gradient-text">examen</span> : White-Box</h1>
+
+        <p class="lead">
+            Tout ce qu’il faut retenir sur <b>test des instructions</b> et <b>test des branches</b> :
+            définitions, formules, règles, pièges… + un mini quiz final.
+        </p>
+
+        <div class="hero-actions">
+            <a class="btn ghost" href="../limits/index.html"><i class="fa-solid fa-arrow-left"></i> Retour</a>
+            <a class="btn primary" href="#cheatsheet"><i class="fa-solid fa-bolt"></i> Voir la fiche</a>
+        </div>
+    </section>
+
+    <!-- CHEATSHEET -->
+    <section id="cheatsheet" class="panel big" data-aos="fade-up">
+        <h2><i class="fa-solid fa-bolt"></i> Fiche ultra-compacte (CTFL v4.0)</h2>
+
+        <div class="recap-grid">
+            <article class="recap-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="recap-title"><i class="fa-solid fa-list-check"></i> Instructions</div>
+                <ul class="nice-list">
+                    <li>Élément de couverture : <b>instruction exécutable</b></li>
+                    <li>Objectif : exécuter chaque instruction au moins une fois</li>
+                    <li>Mesure : <b>couverture des instructions</b></li>
+                </ul>
+            </article>
+
+            <article class="recap-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="recap-title"><i class="fa-solid fa-code-branch"></i> Branches</div>
+                <ul class="nice-list">
+                    <li>Élément de couverture : <b>branche</b> (True / False)</li>
+                    <li>Objectif : exécuter chaque branche au moins une fois</li>
+                    <li>Mesure : <b>couverture des branches</b></li>
+                </ul>
+            </article>
+
+            <article class="recap-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="recap-title"><i class="fa-solid fa-chart-column"></i> Formules</div>
+                <div class="formula">
+                    <div class="formula-row">
+                        <span>Couverture instructions (%)</span>
+                        <b>(instr. exécutées / instr. exécutables) × 100</b>
+                    </div>
+                    <div class="formula-row">
+                        <span>Couverture branches (%)</span>
+                        <b>(branches exécutées / branches totales) × 100</b>
+                    </div>
+                </div>
+            </article>
+
+            <article class="recap-card wide" data-aos="fade-up" data-aos-delay="350">
+                <div class="recap-title"><i class="fa-solid fa-scale-balanced"></i> Relation & règles (à savoir)</div>
+                <ul class="nice-list">
+                    <li><b>100% branches ⇒ 100% instructions</b></li>
+                    <li><b>100% instructions ⇏ 100% branches</b></li>
+                    <li><b>Couverture = indicateur</b> : 100% ≠ absence de défaut</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <!-- KEY CALLOUTS -->
+    <section class="grid" data-aos="fade-up">
+        <article class="panel">
+            <h2><i class="fa-solid fa-triangle-exclamation"></i> Point clé ISTQB</h2>
+            <p class="muted-note">
+                La couverture mesure <b>ce qui a été exécuté</b>. Elle ne prouve pas que le logiciel est sans défaut.
+            </p>
+        </article>
+
+        <article class="panel">
+            <h2><i class="fa-solid fa-lightbulb"></i> À retenir pour l’examen</h2>
+            <ul class="nice-list">
+                <li>Branches est généralement <b>plus strict</b> que Instructions</li>
+                <li>Une instruction/branche est “couverte” si elle est exécutée <b>au moins une fois</b></li>
+                <li>Vise la logique : “qu’est-ce qui n’a pas été exécuté ?”</li>
+            </ul>
+        </article>
+
+        <article class="panel">
+            <h2><i class="fa-solid fa-circle-xmark"></i> Erreurs fréquentes</h2>
+            <ul class="nice-list">
+                <li>Confondre couverture et qualité</li>
+                <li>Tester seulement la branche la plus “probable”</li>
+                <li>Oublier le lien : 100% branches ⇒ 100% instructions</li>
+            </ul>
+        </article>
+    </section>
+
+    <!-- MINI QUIZ -->
+    <section id="quiz" class="lab" data-aos="fade-up">
+        <div class="lab-header">
+            <div>
+                <h2 class="lab-title"><i class="fa-solid fa-circle-question"></i> Mini quiz (2 questions)</h2>
+                <p class="lab-sub">
+                    2 QCM rapides pour vérifier que l’essentiel est acquis (CTFL v4.0).
+                </p>
+            </div>
+
+            <div class="lab-controls">
+                <button class="btn2 ghost" id="resetQuiz"><i class="fa-solid fa-rotate-left"></i> Reset quiz</button>
+            </div>
+        </div>
+
+        <div class="quiz-grid">
+            <!-- Q1 -->
+            <article class="quiz-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="quiz-title">Q1. Que mesure la couverture des instructions ?</div>
+                <div class="options" data-q="q1">
+                    <label class="opt"><input type="radio" name="q1" value="a"> Le nombre de défauts trouvés</label>
+                    <label class="opt"><input type="radio" name="q1" value="b"> La proportion d’instructions exécutables exécutées</label>
+                    <label class="opt"><input type="radio" name="q1" value="c"> Le nombre de branches exécutées</label>
+                    <label class="opt"><input type="radio" name="q1" value="d"> La qualité des exigences</label>
+                </div>
+                <button class="btn2" data-check="q1"><i class="fa-solid fa-check"></i> Valider</button>
+                <div class="feedback" id="fb-q1"></div>
+            </article>
+
+            <!-- Q2 -->
+            <article class="quiz-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="quiz-title">Q2. Quelle affirmation est correcte ?</div>
+                <div class="options" data-q="q2">
+                    <label class="opt"><input type="radio" name="q2" value="a"> 100% instructions ⇒ 100% branches</label>
+                    <label class="opt"><input type="radio" name="q2" value="b"> 100% branches ⇒ 100% instructions</label>
+                    <label class="opt"><input type="radio" name="q2" value="c"> 100% branches ⇒ absence de défaut</label>
+                    <label class="opt"><input type="radio" name="q2" value="d"> La couverture mesure la qualité du code</label>
+                </div>
+                <button class="btn2" data-check="q2"><i class="fa-solid fa-check"></i> Valider</button>
+                <div class="feedback" id="fb-q2"></div>
+            </article>
+        </div>
+
+        <div class="panel big" style="margin-top:14px;" data-aos="fade-up">
+            <h2><i class="fa-solid fa-flag-checkered"></i> Fin</h2>
+            <p class="muted-note">
+                Si tu veux, on peut maintenant améliorer :
+                navigation, accessibilité, ou ajouter une page “Plan du chapitre” (sans ajouter de contenu hors CTFL).
+            </p>
+            <div class="hero-actions">
+                <a class="btn primary" href="../index.html"><i class="fa-solid fa-house"></i> Retour Home</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>© Belhaj Ouajdi, 2025 — chapt4whitebox</p>
+</footer>
+
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script src="../assets/js/recap.js"></script>
+</body>
+</html>

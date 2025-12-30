@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test des branches — CTFL v4.0 | chapt4whitebox</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+
+<body>
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">WB</div>
+        <div>
+            <div class="brand-title">White-Box Lab</div>
+            <div class="brand-sub">CTFL v4.0 — Test des branches</div>
+        </div>
+    </div>
+
+    <nav class="nav">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../statement/index.html">Instructions</a>
+        <a class="nav-link active" href="index.html">Branches</a>
+        <a class="nav-link" href="../compare/index.html">Comparaison</a>
+        <a class="nav-link" href="../recap/index.html">Résumé</a>
+    </nav>
+</header>
+
+<main class="container">
+    <!-- HERO -->
+    <section class="hero" data-aos="fade-up">
+        <div class="badge">
+            <i class="fa-solid fa-code-branch"></i>
+            <span>Technique boîte blanche — CTFL v4.0</span>
+        </div>
+
+        <h1>Test des <span class="gradient-text">branches</span></h1>
+        <p class="lead">
+            Dans le <b>test des branches</b>, les éléments de couverture sont les <b>branches</b> du flux de contrôle
+            (ex : branche <b>True</b> et branche <b>False</b> d’une décision).
+            On conçoit des tests pour exécuter chaque branche au moins une fois.
+        </p>
+
+        <div class="hero-actions">
+            <a class="btn ghost" href="../index.html"><i class="fa-solid fa-arrow-left"></i> Retour</a>
+            <a class="btn primary" href="#lab"><i class="fa-solid fa-flask"></i> Aller au Lab</a>
+        </div>
+    </section>
+
+    <!-- THEORY -->
+    <section class="grid" data-aos="fade-up">
+        <article class="panel">
+            <h2><i class="fa-solid fa-book"></i> Définition</h2>
+            <p>
+                <b>Test des branches</b> : on cherche à exécuter chaque <b>branche</b> (chemin possible)
+                issue d’une décision du code.
+            </p>
+        </article>
+
+        <article class="panel">
+            <h2><i class="fa-solid fa-chart-column"></i> Couverture des branches</h2>
+            <p>
+                <b>Couverture (%)</b> = (branches exécutées / branches totales) × 100
+            </p>
+            <p class="muted-note">
+                Une branche est “couverte” si elle est <b>exécutée au moins une fois</b>.
+            </p>
+        </article>
+
+        <article class="panel">
+            <h2><i class="fa-solid fa-triangle-exclamation"></i> Point clé ISTQB</h2>
+            <p>
+                La couverture des branches est généralement <b>plus exigeante</b> que la couverture des instructions.
+            </p>
+        </article>
+    </section>
+
+    <!-- LAB -->
+    <section id="lab" class="lab" data-aos="fade-up">
+        <div class="lab-header">
+            <div>
+                <h2 class="lab-title"><i class="fa-solid fa-flask"></i> Lab — Calculer la couverture des branches</h2>
+                <p class="lab-sub">
+                    Clique sur <b>T1</b> puis <b>T2</b> pour exécuter les branches <b>B1</b> et <b>B2</b>, et voir la couverture évoluer.
+                </p>
+            </div>
+
+            <div class="lab-controls">
+                <button class="btn2" id="runT1"><i class="fa-solid fa-play"></i> Exécuter T1</button>
+                <button class="btn2" id="runT2"><i class="fa-solid fa-play"></i> Exécuter T2</button>
+                <button class="btn2 ghost" id="reset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            </div>
+        </div>
+
+        <div class="lab-grid">
+            <!-- CODE -->
+            <article class="codecard">
+                <div class="codecard-top">
+                    <div class="codecard-title">
+                        <i class="fa-solid fa-code"></i> Code (branches identifiées)
+                    </div>
+                    <div class="pill">
+                        Total branches : <b id="totalBranches">2</b>
+                    </div>
+                </div>
+
+                <pre class="code">
+<code>
+<span class="line" data-id="S1"><span class="tag">[S1]</span> let fee;</span>
+<span class="line" data-id="D1"><span class="tag">[D1]</span> if (amount &gt;= 50) {</span>
+
+<span class="branch" data-branch="B1">
+  <span class="branch-badge">B1 (True)</span>
+  <span class="line" data-id="S2"><span class="tag">[S2]</span>   fee = 0;</span>
+</span>
+
+<span class="line" data-id="ELSE"><span class="tag">     </span> } else {</span>
+
+<span class="branch" data-branch="B2">
+  <span class="branch-badge">B2 (False)</span>
+  <span class="line" data-id="S3"><span class="tag">[S3]</span>   fee = 7;</span>
+</span>
+
+<span class="line" data-id="END"><span class="tag">     </span> }</span>
+<span class="line" data-id="S4"><span class="tag">[S4]</span> return fee;</span>
+</code>
+          </pre>
+
+                <div class="hint">
+                    Ici, la décision D1 a <b>2 branches</b> : <b>B1 (True)</b> et <b>B2 (False)</b>.
+                    Pour atteindre <b>100%</b> de couverture des branches, il faut exécuter <b>B1</b> et <b>B2</b>.
+                </div>
+            </article>
+
+            <!-- RESULTS -->
+            <article class="resultcard">
+                <div class="result-top">
+                    <div class="result-title"><i class="fa-solid fa-gauge-high"></i> Résultat & couverture</div>
+                    <div class="pill">
+                        Couverture : <b id="coverage">0%</b>
+                    </div>
+                </div>
+
+                <div class="meter">
+                    <div class="meter-bar" id="meterBar" style="width:0%"></div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-label">Branches exécutées</div>
+                        <div class="stat-value"><span id="executedCount">0</span> / <span id="totalCount">2</span></div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Dernier test exécuté</div>
+                        <div class="stat-value" id="lastTest">—</div>
+                    </div>
+                </div>
+
+                <div class="testbox">
+                    <div class="testbox-title"><i class="fa-solid fa-vial"></i> Détails des tests</div>
+                    <div class="testrows" id="testRows">
+                        <div class="row muted">Clique sur T1 ou T2 pour voir l’exécution.</div>
+                    </div>
+                </div>
+
+                <div class="callouts">
+                    <div class="callout ok" data-aos="fade-up" data-aos-delay="100">
+                        <div class="callout-title">💡 À retenir pour l’examen</div>
+                        <div class="callout-text">
+                            Une branche est couverte si elle est exécutée <b>au moins une fois</b>.
+                        </div>
+                    </div>
+                    <div class="callout warn" data-aos="fade-up" data-aos-delay="200">
+                        <div class="callout-title">⚠️ Point clé ISTQB</div>
+                        <div class="callout-text">
+                            La couverture des branches est souvent plus exigeante que la couverture des instructions.
+                        </div>
+                    </div>
+                    <div class="callout bad" data-aos="fade-up" data-aos-delay="300">
+                        <div class="callout-title">❌ Erreur fréquente</div>
+                        <div class="callout-text">
+                            Exécuter seulement “le cas le plus probable” → et oublier l’autre branche (True/False).
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- WHY BRANCHES => STATEMENTS -->
+    <section class="panel big" data-aos="fade-up">
+        <h2><i class="fa-solid fa-scale-balanced"></i> Relation : Branches & Instructions</h2>
+        <ul class="nice-list">
+            <li><b>100% branches ⇒ 100% instructions</b> (si toutes les branches sont exécutées, on exécute aussi les instructions qu’elles contiennent).</li>
+            <li>Mais <b>100% instructions ⇏ 100% branches</b> (on peut exécuter beaucoup d’instructions sans parcourir toutes les branches).</li>
+        </ul>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>© Belhaj Ouajdi, 2025 — chapt4whitebox</p>
+</footer>
+
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script src="../assets/js/branch.js"></script>
+</body>
+</html>

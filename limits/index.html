@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Valeur & limites — White-Box | chapt4whitebox</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+
+<body>
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">WB</div>
+        <div>
+            <div class="brand-title">White-Box Lab</div>
+            <div class="brand-sub">CTFL v4.0 — Valeur & limites</div>
+        </div>
+    </div>
+
+    <nav class="nav">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../statement/index.html">Instructions</a>
+        <a class="nav-link" href="../branch/index.html">Branches</a>
+        <a class="nav-link" href="../compare/index.html">Comparaison</a>
+        <a class="nav-link active" href="index.html">Valeur & limites</a>
+        <a class="nav-link" href="../recap/index.html">Résumé</a>
+    </nav>
+</header>
+
+<main class="container">
+    <!-- HERO -->
+    <section class="hero" data-aos="fade-up">
+        <div class="badge">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>CTFL v4.0 — Comprendre ce que la couverture prouve… et ne prouve pas</span>
+        </div>
+
+        <h1>Valeur & <span class="gradient-text">limites</span> des tests boîte blanche</h1>
+
+        <p class="lead">
+            Les tests boîte blanche sont utiles pour mesurer la <b>couverture</b> et révéler ce qui n’a pas été exécuté.
+            Mais la couverture reste un <b>indicateur</b> : elle ne garantit pas l’absence de défaut.
+        </p>
+
+        <div class="hero-actions">
+            <a class="btn ghost" href="../compare/index.html"><i class="fa-solid fa-arrow-left"></i> Retour</a>
+            <a class="btn primary" href="#essentiel"><i class="fa-solid fa-bolt"></i> L’essentiel ISTQB</a>
+        </div>
+    </section>
+
+    <!-- ESSENTIAL -->
+    <section id="essentiel" class="panel big" data-aos="fade-up">
+        <h2><i class="fa-solid fa-bolt"></i> L’essentiel (ISTQB)</h2>
+
+        <div class="two-col">
+            <div class="mini-card good" data-aos="fade-up" data-aos-delay="100">
+                <div class="mini-title">✅ Valeur</div>
+                <p class="muted-note">
+                    La couverture aide à identifier les parties du code <b>non exécutées</b> et à compléter les tests.
+                </p>
+            </div>
+
+            <div class="mini-card bad" data-aos="fade-up" data-aos-delay="200">
+                <div class="mini-title">⚠️ Limite</div>
+                <p class="muted-note">
+                    Même avec une couverture élevée, des défauts peuvent rester <b>non détectés</b>.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUE -->
+    <section class="grid" data-aos="fade-up">
+        <article class="panel">
+            <h2><i class="fa-solid fa-thumbs-up"></i> Valeur des tests boîte blanche</h2>
+            <ul class="nice-list">
+                <li>Donne une mesure objective via la <b>couverture</b>.</li>
+                <li>Met en évidence les zones <b>non testées</b> (non exécutées).</li>
+                <li>Renforce la rigueur sur la logique interne (structure).</li>
+            </ul>
+        </article>
+
+        <article class="panel">
+            <h2><i class="fa-solid fa-circle-exclamation"></i> Limites (ce que la couverture ne prouve pas)</h2>
+            <ul class="nice-list">
+                <li>Exécuter du code ne prouve pas que le résultat est <b>correct</b>.</li>
+                <li>Des défauts peuvent dépendre de certaines <b>données</b> non utilisées.</li>
+                <li>La couverture ne remplace pas d’autres approches : elle fournit un <b>angle structurel</b>.</li>
+            </ul>
+        </article>
+
+        <article class="panel">
+            <h2><i class="fa-solid fa-graduation-cap"></i> À retenir pour l’examen</h2>
+            <p class="muted-note">
+                Retient ce trio :
+            </p>
+            <ul class="nice-list">
+                <li><b>Couverture = indicateur</b></li>
+                <li><b>100% ≠ zéro défaut</b></li>
+                <li><b>Branches</b> est généralement plus strict que <b>Instructions</b></li>
+            </ul>
+        </article>
+    </section>
+
+    <!-- KEY BOXES -->
+    <section class="lab" data-aos="fade-up">
+        <div class="lab-header">
+            <div>
+                <h2 class="lab-title"><i class="fa-solid fa-box"></i> Encadrés pédagogiques</h2>
+                <p class="lab-sub">
+                    Ces encadrés sont exactement le genre de phrases qui font gagner des points (explication + justification).
+                </p>
+            </div>
+
+            <div class="lab-controls">
+                <a class="btn2 ghost" href="../statement/index.html"><i class="fa-solid fa-list-check"></i> Revoir Instructions</a>
+                <a class="btn2 ghost" href="../branch/index.html"><i class="fa-solid fa-code-branch"></i> Revoir Branches</a>
+            </div>
+        </div>
+
+        <div class="callouts">
+            <div class="callout warn" data-aos="fade-up" data-aos-delay="100">
+                <div class="callout-title">⚠️ Point clé ISTQB</div>
+                <div class="callout-text">
+                    La couverture mesure <b>ce qui a été exécuté</b>. Elle ne démontre pas que le logiciel est sans défaut.
+                </div>
+            </div>
+
+            <div class="callout ok" data-aos="fade-up" data-aos-delay="200">
+                <div class="callout-title">💡 À retenir pour l’examen</div>
+                <div class="callout-text">
+                    Si l’objectif est de vérifier la logique interne, la couverture aide à repérer les zones <b>non exercées</b>.
+                </div>
+            </div>
+
+            <div class="callout bad" data-aos="fade-up" data-aos-delay="300">
+                <div class="callout-title">❌ Erreur fréquente des étudiants</div>
+                <div class="callout-text">
+                    “Je vise 100% et j’arrête.” → Non : on doit aussi réfléchir aux données et aux résultats attendus.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NAV NEXT -->
+    <section class="panel big" data-aos="fade-up">
+        <h2><i class="fa-solid fa-forward"></i> Prochaine étape</h2>
+        <p class="muted-note">
+            On termine avec une page “Résumé examen” ultra compacte : définitions + formules + règles + pièges.
+        </p>
+
+        <div class="hero-actions">
+            <a class="btn primary" href="../recap/index.html">
+                <i class="fa-solid fa-check"></i> Aller au résumé final
+            </a>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>© Belhaj Ouajdi, 2025 — chapt4whitebox</p>
+</footer>
+
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 650, once: true, offset: 70 });
+</script>
+</body>
+</html>
